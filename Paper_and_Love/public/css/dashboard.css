@@ -1,0 +1,248 @@
+/* ============================================
+   ملف: public/css/dashboard.css
+   الوصف: تصميم لوحة التحكم - بسيط ومريح للاستخدام
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+  --dusty-rose: #d8a7a3;
+  --dusty-rose-dark: #c08b87;
+  --cream: #faf3ec;
+  --nude: #e8d8c8;
+  --nude-light: #f3ece2;
+  --text-dark: #4a3f3a;
+  --text-soft: #8a7a72;
+  --white-soft: #fffaf6;
+  --danger: #e08a8a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+.dash-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.dash-header h1 {
+  font-size: 1.7rem;
+  color: var(--dusty-rose-dark);
+}
+
+.view-site-link {
+  background: var(--white-soft);
+  border: 1.5px solid var(--nude);
+  padding: 8px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.view-site-link:hover {
+  background: var(--dusty-rose);
+  color: white;
+}
+
+/* ---------- كارت الفورم ---------- */
+.form-card, .table-card {
+  background: var(--white-soft);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(192, 139, 135, 0.1);
+}
+
+.form-card h2, .table-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+
+.add-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border: 1.5px solid var(--nude);
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  background: var(--cream);
+  color: var(--text-dark);
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--dusty-rose);
+  background: white;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.submit-btn {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-rose-dark));
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 14px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.form-group input[type="file"] {
+  padding: 10px;
+  border: 1.5px dashed var(--nude);
+  border-radius: 12px;
+  background: var(--cream);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.image-preview {
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid var(--nude);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- الجدول ---------- */
+.table-responsive {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: right;
+  padding: 12px 10px;
+  border-bottom: 2px solid var(--nude);
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+tbody td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--nude-light);
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+.thumb {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.badge {
+  background: var(--nude-light);
+  color: var(--dusty-rose-dark);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.desc-cell {
+  max-width: 220px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  filter: brightness(1.1);
+}
+
+.empty-note {
+  color: var(--text-soft);
+  text-align: center;
+  padding: 30px 0;
+}
+
+@media (max-width: 700px) {
+  .add-form { grid-template-columns: 1fr; }
+}

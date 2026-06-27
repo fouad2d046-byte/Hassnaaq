@@ -1,0 +1,380 @@
+/* ============================================
+   ملف: public/css/style.css
+   الوصف: تصميم صفحة الزوار - ستايل بناتي ناعم وعصري
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Lora:ital@1&display=swap');
+
+:root {
+  --dusty-rose: #d8a7a3;
+  --dusty-rose-dark: #c08b87;
+  --cream: #faf3ec;
+  --nude: #e8d8c8;
+  --nude-light: #f3ece2;
+  --text-dark: #4a3f3a;
+  --text-soft: #8a7a72;
+  --white-soft: #fffaf6;
+  --shadow-soft: 0 10px 30px rgba(192, 139, 135, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--nude-light) 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* ---------- زر تسجيل الدخول / الخروج ---------- */
+.auth-corner {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 50;
+}
+
+.login-trigger-btn,
+.logout-btn {
+  background: var(--white-soft);
+  border: 1.5px solid var(--nude);
+  color: var(--text-dark);
+  padding: 9px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.login-trigger-btn:hover,
+.logout-btn:hover {
+  background: var(--dusty-rose);
+  color: white;
+  border-color: var(--dusty-rose);
+}
+
+/* ---------- الفورم المنبثق (Modal) لتسجيل الدخول ---------- */
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 63, 58, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(3px);
+}
+
+.login-modal-overlay.active {
+  display: flex;
+}
+
+.login-modal-box {
+  background: var(--white-soft);
+  padding: 35px 30px;
+  border-radius: 22px;
+  width: 90%;
+  max-width: 360px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-modal-box h3 {
+  margin-bottom: 20px;
+  color: var(--dusty-rose-dark);
+  font-size: 1.2rem;
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.login-modal-box input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--nude);
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  background: var(--cream);
+  outline: none;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.login-modal-box input[type="password"]:focus {
+  border-color: var(--dusty-rose);
+  background: white;
+}
+
+.login-modal-box .submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-rose-dark));
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-modal-box .submit-btn:hover {
+  filter: brightness(1.08);
+}
+
+.login-error {
+  color: #c0504d;
+  font-size: 0.85rem;
+  margin-top: 12px;
+  min-height: 18px;
+}
+
+/* ---------- الهيدر ---------- */
+.hero {
+  text-align: center;
+  padding: 70px 20px 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, var(--dusty-rose) 0%, transparent 70%);
+  opacity: 0.25;
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -50px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--nude) 0%, transparent 70%);
+  opacity: 0.4;
+  border-radius: 50%;
+}
+
+.brand-name {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 3rem;
+  color: var(--dusty-rose-dark);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand-tagline {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  margin-top: 10px;
+  font-weight: 300;
+  position: relative;
+  z-index: 2;
+}
+
+.divider {
+  width: 80px;
+  height: 2px;
+  background: var(--dusty-rose);
+  margin: 25px auto;
+  border-radius: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- أزرار الفلتر ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px 40px;
+}
+
+.filter-btn {
+  background: var(--white-soft);
+  border: 1.5px solid var(--nude);
+  color: var(--text-dark);
+  padding: 10px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.filter-btn:hover {
+  background: var(--nude-light);
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: var(--dusty-rose);
+  color: white;
+  border-color: var(--dusty-rose);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- شبكة الكروت (ستايل بنترست) ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 30px;
+  padding: 0 40px 80px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white-soft);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: 0 18px 40px rgba(192, 139, 135, 0.3);
+}
+
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card:hover .card-img-wrap img {
+  transform: scale(1.08);
+}
+
+.card-category-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 250, 246, 0.9);
+  color: var(--dusty-rose-dark);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.card-body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--dusty-rose), var(--dusty-rose-dark));
+  color: white;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(192, 139, 135, 0.35);
+}
+
+.whatsapp-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(192, 139, 135, 0.45);
+}
+
+/* ---------- حالة عدم وجود تصاميم ---------- */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-soft);
+  grid-column: 1 / -1;
+}
+
+.empty-state span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* ---------- فوتر ---------- */
+.footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--nude);
+}
+
+/* ---------- استجابة للموبايل ---------- */
+@media (max-width: 600px) {
+  .brand-name { font-size: 2.2rem; }
+  .gallery { padding: 0 18px 60px; gap: 20px; }
+  .filters { gap: 8px; }
+  .filter-btn { padding: 8px 16px; font-size: 0.85rem; }
+}

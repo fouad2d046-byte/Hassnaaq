@@ -1,0 +1,199 @@
+<!-- ============================================
+     ملف: views/index.ejs
+     الوصف: صفحة واحدة للزائر والأدمن
+     - الزائر: يشوف التصاميم وزر تسجيل الدخول الصغير
+     - الأدمن (بعد تسجيل الدخول): يشوف لوحة التحكم كاملة في نفس الصفحة
+     ============================================ -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper & Love | تصاميم دعوات ومطبوعات</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <% if (isAdmin) { %>
+    <link rel="stylesheet" href="/css/dashboard.css">
+  <% } %>
+</head>
+<body>
+
+  <!-- ===== زر تسجيل الدخول / الخروج (يظهر فوق يمين الصفحة) ===== -->
+  <div class="auth-corner">
+    <% if (isAdmin) { %>
+      <form action="/logout" method="POST">
+        <button type="submit" class="logout-btn">🚪 تسجيل خروج</button>
+      </form>
+    <% } else { %>
+      <button id="openLoginBtn" class="login-trigger-btn">🔐 تسجيل دخول</button>
+    <% } %>
+  </div>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="hero">
+    <h1 class="brand-name">Paper & Love</h1>
+    <p class="brand-tagline">دعوات ومطبوعات تُصمم بحب، لكل لحظة تستحق الاحتفال 🤍</p>
+    <div class="divider"></div>
+  </header>
+
+  <% if (isAdmin) { %>
+    <!-- ===================================================
+         واجهة الأدمن: لوحة التحكم كاملة (إضافة + حذف)
+         =================================================== -->
+    <div class="dash-wrapper">
+
+      <!-- ===== فورم إضافة تصميم جديد ===== -->
+      <div class="form-card">
+        <h2>➕ إضافة تصميم جديد</h2>
+        <form action="/add" method="POST" class="add-form" enctype="multipart/form-data">
+
+          <div class="form-group">
+            <label for="title">اسم التصميم</label>
+            <input type="text" id="title" name="title" placeholder="مثال: دعوة فرح وردية" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">القسم</label>
+            <select id="category" name="category" required>
+              <option value="" disabled selected>اختر القسم</option>
+              <option value="أفراح">أفراح</option>
+              <option value="خطوبة">خطوبة</option>
+              <option value="قراءة فاتحة">قراءة فاتحة</option>
+              <option value="تخرج">تخرج</option>
+              <option value="أعياد ميلاد">أعياد ميلاد</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="image">صورة التصميم</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+            <img id="imagePreview" class="image-preview" style="display:none;">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="description">الوصف (اختياري)</label>
+            <textarea id="description" name="description" placeholder="وصف بسيط عن التصميم..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">➕ إضافة التصميم</button>
+        </form>
+      </div>
+
+      <!-- ===== جدول التصاميم الحالية (لإدارتها وحذفها) ===== -->
+      <div class="table-card">
+        <h2>📋 التصاميم الحالية (<%= invitations.length %>)</h2>
+
+        <% if (invitations && invitations.length > 0) { %>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>الصورة</th>
+                  <th>الاسم</th>
+                  <th>القسم</th>
+                  <th>الوصف</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% invitations.forEach(item => { %>
+                  <tr>
+                    <td><img src="<%= item.image_url %>" alt="<%= item.title %>" class="thumb"></td>
+                    <td><%= item.title %></td>
+                    <td><span class="badge"><%= item.category %></span></td>
+                    <td class="desc-cell"><%= item.description || '-' %></td>
+                    <td>
+                      <form action="/delete/<%= item.id %>" method="POST" onsubmit="return confirm('هل أنت متأكدة من حذف هذا التصميم؟');">
+                        <button type="submit" class="delete-btn">🗑️ حذف</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } else { %>
+          <p class="empty-note">لا توجد تصاميم مضافة حتى الآن.</p>
+        <% } %>
+      </div>
+
+    </div>
+
+  <% } else { %>
+    <!-- ===================================================
+         واجهة الزائر: التصاميم + الفلتر + زر واتساب
+         =================================================== -->
+
+    <!-- ===== أزرار الفلتر ===== -->
+    <div class="filters">
+      <button class="filter-btn active" data-category="all">الكل</button>
+      <button class="filter-btn" data-category="أفراح">أفراح</button>
+      <button class="filter-btn" data-category="خطوبة">خطوبة</button>
+      <button class="filter-btn" data-category="قراءة فاتحة">قراءة فاتحة</button>
+      <button class="filter-btn" data-category="تخرج">تخرج</button>
+      <button class="filter-btn" data-category="أعياد ميلاد">أعياد ميلاد</button>
+    </div>
+
+    <!-- ===== شبكة التصاميم ===== -->
+    <main class="gallery">
+
+      <% if (invitations && invitations.length > 0) { %>
+        <% invitations.forEach(item => { %>
+
+          <!--
+            🔴 مهم جداً: رقم الواتساب
+            غيّر الرقم 201XXXXXXXXX اللي تحت ده برقم صديقتك
+            لازم يكون بصيغة دولية وبدون + أو 00 وبدون مسافات
+          -->
+          <% 
+            const whatsappNumber = "201008897681";
+            const designTitle = item.title;
+            const message = encodeURIComponent("مرحباً Paper & Love، أريد طلب تصميم: " + designTitle);
+            const whatsappLink = "https://wa.me/" + whatsappNumber + "?text=" + message;
+            %>
+          <div class="card" data-category="<%= item.category %>">
+            <div class="card-img-wrap">
+              <img src="<%= item.image_url %>" alt="<%= item.title %>" loading="lazy">
+              <span class="card-category-tag"><%= item.category %></span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><%= item.title %></h3>
+              <p class="card-desc"><%= item.description || '' %></p>
+              <a href="<%= whatsappLink %>" target="_blank" class="whatsapp-btn">
+                💬 اطلب هذا التصميم
+              </a>
+            </div>
+          </div>
+
+        <% }) %>
+      <% } else { %>
+        <div class="empty-state">
+          <span>🤍</span>
+          <p>لا توجد تصاميم بعد، تابعونا قريباً!</p>
+        </div>
+      <% } %>
+
+    </main>
+  <% } %>
+
+  <footer class="footer">
+    © <%= new Date().getFullYear() %> Paper & Love — صُنع بحب 🤍
+  </footer>
+
+  <!-- ===== فورم تسجيل دخول الأدمن (Modal منبثق) ===== -->
+  <% if (!isAdmin) { %>
+    <div id="loginModal" class="login-modal-overlay">
+      <div class="login-modal-box">
+        <button id="closeLoginBtn" class="close-modal-btn">✕</button>
+        <h3>🔐 تسجيل دخول الأدمن</h3>
+        <form id="loginForm">
+          <input type="password" id="passwordInput" placeholder="كلمة السر" required>
+          <button type="submit" class="submit-btn">دخول</button>
+          <p id="loginError" class="login-error"></p>
+        </form>
+      </div>
+    </div>
+  <% } %>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
